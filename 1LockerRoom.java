@@ -1,7 +1,6 @@
-// Раздевалка: хранит все шкафчики в массиве
 public class LockerRoom {
-    private Locker[] lockers;  // массив шкафчиков
-    private int count;         // сколько шкафчиков уже добавлено
+    private Locker[] lockers;
+    private int count;
 
     public LockerRoom(int capacity) {
         if (capacity < 1) {
@@ -11,7 +10,6 @@ public class LockerRoom {
         count = 0;
     }
 
-    // Добавить новый шкафчик. Его номер = count + 1
     public void addLocker(int size) {
         if (count == lockers.length) {
             throw new IllegalStateException("locker room is full");
@@ -20,7 +18,6 @@ public class LockerRoom {
         count++;
     }
 
-    // Найти шкафчик студента по имени. Если нет — вернуть null
     public Locker findByStudentName(String name) {
         for (int i = 0; i < count; i++) {
             Student owner = lockers[i].getOwner();
@@ -31,16 +28,12 @@ public class LockerRoom {
         return null;
     }
 
-    // Дать студенту шкафчик (правила 2 и 3)
     public Locker put(Student student) {
-        // Правило 3: у студента может быть только один шкафчик
+
         if (findByStudentName(student.getName()) != null) {
             throw new IllegalStateException(student.getName() + " already has a locker");
         }
 
-        // Правило 2: ищем самый маленький свободный шкафчик, в который влезает сумка.
-        // Идём по порядку и меняем best только если нашли СТРОГО меньше (<),
-        // поэтому при одинаковом размере остаётся шкафчик с меньшим номером.
         Locker best = null;
         for (int i = 0; i < count; i++) {
             Locker l = lockers[i];
@@ -57,7 +50,6 @@ public class LockerRoom {
         return best;
     }
 
-    // Студент забирает сумку
     public Locker take(String name) {
         Locker locker = findByStudentName(name);
         if (locker == null) {
@@ -67,7 +59,6 @@ public class LockerRoom {
         return locker;
     }
 
-    // Команда status: просто список шкафчиков
     public void printStatus() {
         for (int i = 0; i < count; i++) {
             Locker l = lockers[i];
@@ -80,13 +71,12 @@ public class LockerRoom {
         }
     }
 
-    // Команда report: список + пустое место + итоги
     public void printReport() {
-        int occupied = 0;        // сколько шкафчиков занято
-        int freeVolume = 0;      // объём свободных шкафчиков
-        int occupiedVolume = 0;  // объём занятых шкафчиков
-        int bags = 0;            // сумма всех сумок
-        int empty = 0;           // пустое место в занятых шкафчиках
+        int occupied = 0;
+        int freeVolume = 0;
+        int occupiedVolume = 0;
+        int bags = 0;
+        int empty = 0;
 
         for (int i = 0; i < count; i++) {
             Locker l = lockers[i];
