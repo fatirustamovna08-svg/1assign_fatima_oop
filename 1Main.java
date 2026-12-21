@@ -1,12 +1,9 @@
 import java.util.Scanner;
 
-// Main только читает ввод, вызывает методы и печатает результат.
-// Все правила находятся в классах Student, Locker и LockerRoom.
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // 1) Первая строка: сколько шкафчиков
         int capacity;
         try {
             capacity = Integer.parseInt(scanner.nextLine().trim());
@@ -23,7 +20,6 @@ public class Main {
             return;
         }
 
-        // 2) Вторая строка: размеры шкафчиков, например "10 20 20 30 50 80"
         String[] sizes = scanner.nextLine().trim().split("\\s+");
         for (String s : sizes) {
             try {
@@ -36,13 +32,12 @@ public class Main {
         }
         room.printStatus();
 
-        // 3) Остальные строки: команды
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine().trim();
             if (line.isEmpty()) {
-                continue;   // пустую строку пропускаем
+                continue;
             }
-            String[] words = line.split("\\s+");   // "put Aliya 15" -> {"put", "Aliya", "15"}
+            String[] words = line.split("\\s+");
 
             try {
                 if (words[0].equals("put") && words.length == 3) {
@@ -74,10 +69,10 @@ public class Main {
                 }
 
             } catch (NumberFormatException e) {
-                // parseInt не смог прочитать число, например "put Aliya abc"
+
                 System.out.println("Error: bag size must be a number");
             } catch (IllegalArgumentException | IllegalStateException e) {
-                // ошибки, которые бросают наши классы
+
                 System.out.println("Error: " + e.getMessage());
             }
         }
